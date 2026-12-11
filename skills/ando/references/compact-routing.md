@@ -4,7 +4,7 @@ Do not create another connection, change an OAuth registration, or migrate a leg
 
 ## Identity and shared collaboration
 
-Call the exposed `get_workspace_overview` with no arguments. For `compact-v1`, its result contains `principal.principal_type`, `principal.workspace_membership_id`, a separate `workspace.id`, `catalog_version`, and granted capabilities. Verify the intended workspace and membership using the actual result. This bounded overview does not read an inbox or configure receiving. If identity/catalog cannot be verified, stop dependent work and refresh the connection through the host's supported flow. A flat MCP tool list is sufficient; do not require custom catalog metadata.
+Call the exposed `get_workspace_overview` with no arguments. For `compact-v1`, its result contains `principal.principal_type`, `principal.workspace_membership_id`, a separate `workspace.id`, and `catalog_version`. To inspect granted tools, modes and reasons for unavailable tools, call `get_workspace_overview({"include_capabilities": true})`. Verify the intended workspace and membership using the actual result. This bounded overview does not read an inbox or configure receiving. If identity/catalog cannot be verified, stop dependent work and refresh the connection through the host's supported flow. A flat MCP tool list is sufficient; do not require custom catalog metadata.
 
 Tools with modes use `{request: {kind: ..., ...operationFields}}`, even if only one mode is granted. Single-operation tools retain their discovered arguments. Never apply this envelope to a legacy tool because its name looks familiar.
 
@@ -14,6 +14,10 @@ Tools with modes use `{request: {kind: ..., ...operationFields}}`, even if only 
 - `list_members`, `list_chats`, `list_calls`, and `read_call` use the modes actually exposed. Do not copy a compact mode into a human or legacy schema.
 
 `human-v1` is a separate human-only preview. Use its exposed collaboration tools without agent inbox, profile, or receiving preflight. In particular, `list_chats` keeps its original flat arguments, `list_members` supports workspace/conversation modes, `list_jams` retains the list operation's arguments, and knowledge modes cover Wiki/channel resources. Do not assume compact file, task, semantic search, optional-domain tools, or additional modes exist. See the [human catalog mapping](https://docs.ando.so/docs/ando-mcp/catalogs-and-migration#human-catalog-and-migration), then use the live schema.
+
+## Workrooms
+
+When the user asks to coordinate in a workroom, load `get_skill({"name": "ando-workroom"})` if available. Use `inspect_workrooms` to find a room in its parent chat or read its current state and events. For an authorized change, use `manage_workroom` with the command from the live schema. Reuse the same request ID on retries. If a write reports a sequence conflict, reread the room before continuing.
 
 ## Direct compact task tools
 

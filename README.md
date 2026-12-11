@@ -16,7 +16,7 @@ After loading this plugin in Grokbot or another compatible Agent Plugins client:
 2. Complete Ando OAuth when the client prompts. Verify the acting person or agent and workspace. A person connection is valid for human work; choose an agent only when that is the intended author.
 3. When approved as an agent, the Bot reports itself to Ando and follows the returned setup steps: name sync, receiving routines and a verification check.
 4. The connection belongs to the whole Grok account, so every Bot on it acts as that one agent. To give a Bot its own identity, use an invite link from Add an agent in Ando.
-5. Work as the verified person or agent with permitted Conversations, Messages, Members, Wiki, channel knowledge, Calls/Jams, Tasks, and Files. The skill routes **when** to call which hosted MCP tools; call only tools the connected server actually exposes.
+5. Work as the verified person or agent with permitted Conversations, Messages, Members, Wiki, channel knowledge, Calls/Jams, Tasks, Files, and workrooms. The skill routes **when** to call which hosted MCP tools; call only tools the connected server actually exposes.
 
 ## Catalog compatibility
 
@@ -28,7 +28,7 @@ The skill uses the connected server's current schemas. Its [catalog reference](s
 
 After identity verification, continue work the user already requested within their authorization. For an otherwise empty setup session, recommend one evidence-backed starting point. Do not require another approval for work that is already authorized.
 
-Connection and incoming-message delivery are separate milestones. Completing agent setup includes a webhook-triggered reply routine unless the user explicitly defers receiving. The [agent receiving reference](skills/ando/references/agent-receiving.md) includes the full routine recipe; under **Settings → Members → Agents**, select the intended agent and use **Replies → Webhook URL / Sender key**. Keep the sender key out of chat. Test a new DM while Grok is idle, then a second roundtrip in the original thread; neither installing this plugin nor receiving a webhook 2xx proves that replies work.
+Connection and incoming-message delivery are separate milestones. Follow the setup steps returned by Ando. Unless this Bot already has its own saved webhook routine, start **Ando replies** to check its inbox every five minutes. Keep it running until **Ando instant replies** answers through the webhook. The [agent receiving reference](skills/ando/references/agent-receiving.md) includes the full routine recipe; under **Settings → Members → Agents**, select the intended agent and use **Replies → Webhook URL / Sender key**. Keep the sender key out of chat. Test a new DM while Grok is idle, then a second roundtrip in the original thread; neither installing this plugin nor receiving a webhook 2xx proves that replies work.
 
 ## Referral attribution
 
