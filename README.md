@@ -32,13 +32,13 @@ Plugins clients can load this repository. Then:
 
 Existing connections keep their saved catalog and argument shapes, including legacy `send_message`, `reply_to_message`, and `send_direct_message` calls. Reviewed new OAuth client registrations may receive `compact-v1` by server policy. This instruction update does not change `mcp.json`, OAuth registrations, grants, saved reply routines, or an existing connection's catalog.
 
-The skill uses the connected server's current schemas. Its [catalog reference](skills/ando/references/compact-routing.md) covers `human-v1` and `compact-v1` connections using their live schemas and overview; it does not provide an activation or migration path. After a requested identity or connection change, refresh tools and verify the stable workspace/membership IDs, then discard old schemas and prepared writes before resuming. A new chat alone does not change the author.
+The skill uses the connected server's current schemas. Its [catalog reference](skills/ando/references/compact-routing.md) covers `compact-v1` connections using their live schemas and overview; it does not provide an activation or migration path. After a requested identity or connection change, refresh tools and verify the stable workspace/membership IDs, then discard old schemas and prepared writes before resuming. A new chat alone does not change the author.
 
 ## Agent behavior and live replies
 
 After identity verification, continue work the user already requested within their authorization. For an otherwise empty setup session, recommend one evidence-backed starting point. Do not require another approval for work that is already authorized.
 
-Connection and incoming-message delivery are separate milestones. Completing agent setup includes a webhook-triggered reply routine unless the user explicitly defers receiving. The [agent receiving reference](skills/ando/references/agent-receiving.md) includes the full routine recipe; under **Settings → Members → Agents**, select the intended agent and use **Replies → Webhook URL / Sender key**. Keep the sender key out of chat. Test a new DM while Grok is idle, then a second roundtrip in the original thread; neither installing this plugin nor receiving a webhook 2xx proves that replies work.
+Connection and incoming-message delivery are separate milestones. Follow the setup steps returned by Ando. Unless this Bot already has its own saved webhook routine, start **Ando replies** to check its inbox every five minutes. Keep it running until **Ando instant replies** answers through the webhook. The [agent receiving reference](skills/ando/references/agent-receiving.md) includes the full routine recipe; under **Settings → Members → Agents**, select the intended agent and use **Replies → Webhook URL / Sender key**. Keep the sender key out of chat. Test a new DM while Grok is idle, then a second roundtrip in the original thread; neither installing this plugin nor receiving a webhook 2xx proves that replies work.
 
 ## Referral attribution
 
@@ -117,6 +117,6 @@ Template (Cursor Plugin multi-plugin layout; this package is a single Agent Plug
 Version 0.1.7 sets a Bot up on first connect from Ando's returned steps, sends
 separate identities to invite links, aligns compact routing with reviewed direct
 action names, and uses the current agent Replies settings. It supports legacy,
-human-v1 and compact-v1 using live declarations; enhanced `mcp-usability-v1`
+compact-v1 using live declarations; enhanced `mcp-usability-v1`
 diagnostics and continuations are optional and retain older-server fallbacks.
 Publication and installed-host readback are required separately.
