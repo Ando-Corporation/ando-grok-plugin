@@ -43,6 +43,8 @@ require(
     'compact-routing.md: send_message modes must match the live compact schema',
 )
 for tool_name in (
+    'inspect_workrooms',
+    'manage_workroom',
     'list_chats',
     'read_chat',
     'search_wiki',
@@ -53,8 +55,8 @@ for tool_name in (
     'list_calls',
     'read_call',
     'create_task',
-    'report_task_progress',
-    'change_task_status',
+    'update_task',
+    'manage_task_request',
     'connect_app_account',
     'search_app_tools',
     'get_app_tool_schemas',
@@ -70,10 +72,16 @@ for tool_name in (
 ):
     require(f'`{tool_name}`' in compact_routing, f'compact-routing.md: missing reviewed tool {tool_name}')
 
+require('get_workspace_overview({"include_capabilities": true})' in compact_routing,
+        'compact-routing.md: show how to read granted capabilities')
+require('get_skill({"name": "ando-workroom"})' in compact_routing,
+        'compact-routing.md: route to the workroom workflow')
+
 for retired_name in (
     'update_knowledge',
     'read_jam',
-    'update_task',
+    'report_task_progress',
+    'change_task_status',
     'answer_from_knowledge',
     'manage_connections',
     'list_app_tools',
@@ -94,6 +102,9 @@ require(
     and '**Replies → Webhook URL / Sender key**' in receiving,
     'agent-receiving.md: missing current Replies settings path',
 )
+require('configure_agent_receiving({"schedule_every_minutes": 5})' in receiving
+        and '**Ando instant replies**' in receiving,
+        'agent-receiving.md: document the scheduled fallback and webhook handoff')
 require('Message delivery**' not in receiving, 'agent-receiving.md: stale Message delivery settings path')
 
 readme = (root / 'README.md').read_text()
